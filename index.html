@@ -297,29 +297,29 @@ function create() {
   opacitySlider.addEventListener('input', event => setCardOpacity(event.target.value));
 })();
 </script>
-   <script>
-(() => {
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
     const images = [
-        "profile1.png",
-        "profile2.png",
+        "./profile1.png",
+        "./profile2.png"
+
     ];
 
     const profile = document.getElementById("profileImage");
 
-    if (!profile) return;
+    if (!profile) {
+        console.error("Profile image not found!");
+        return;
+    }
 
-    let previous = sessionStorage.getItem("hmn-last-profile");
+    const randomIndex = Math.floor(Math.random() * images.length);
 
-    let available = images.filter(img => img !== previous);
+    profile.src = images[randomIndex];
 
-    const selected = available[
-        Math.floor(Math.random() * available.length)
-    ];
+    console.log("Selected profile:", images[randomIndex]);
 
-    profile.src = selected;
-
-    sessionStorage.setItem("hmn-last-profile", selected);
-})();
+});
 </script>
 </body>
    <!-- hitwebcounter Code START -->
