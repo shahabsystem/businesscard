@@ -153,7 +153,7 @@ function create() {
 <section class="visual">
   <div class="ring"></div>
   <div class="logo-box"><img src="hmn-logo.svg" alt="لوگوی "></div>
-  <img class="profile" src="profile.png" alt="حامد محمدی نیکچه">
+  <img class="profile" id="profileImage" src="profile1.png" alt="حامد محمدی نیکچه">
   <div class="visual-tag">HMN / DIGITAL IDENTITY</div>
 </section>
 
@@ -295,6 +295,31 @@ function create() {
   opacitySlider.value = initialOpacity;
   setCardOpacity(initialOpacity);
   opacitySlider.addEventListener('input', event => setCardOpacity(event.target.value));
+})();
+</script>
+   <script>
+(() => {
+    const images = [
+        "profile1.png",
+        "profile2.png",
+        "profile3.png"
+    ];
+
+    const profile = document.getElementById("profileImage");
+
+    if (!profile) return;
+
+    let previous = sessionStorage.getItem("hmn-last-profile");
+
+    let available = images.filter(img => img !== previous);
+
+    const selected = available[
+        Math.floor(Math.random() * available.length)
+    ];
+
+    profile.src = selected;
+
+    sessionStorage.setItem("hmn-last-profile", selected);
 })();
 </script>
 </body>
