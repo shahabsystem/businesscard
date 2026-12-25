@@ -74,6 +74,15 @@ const cards=[...document.querySelectorAll('.service-card')], filters=[...documen
 function applyFilters(){let count=0;const q=search.value.trim().toLocaleLowerCase('fa');cards.forEach(card=>{const okCat=category==='all'||card.dataset.cat===category;const okText=!q||card.innerText.toLocaleLowerCase('fa').includes(q);card.style.display=okCat&&okText?'':'none';if(okCat&&okText)count++});empty.style.display=count?'none':'block'}
 filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');category=btn.dataset.filter;applyFilters()}));search.addEventListener('input',applyFilters);
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
-document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const msg=`سلام، برای دریافت مشاوره بیمه درخواست دارم.%0Aنام: ${encodeURIComponent(f.get('name'))}%0Aشماره تماس: ${encodeURIComponent(f.get('phone'))}%0Aنوع بیمه: ${encodeURIComponent(f.get('insurance'))}%0Aتوضیحات: ${encodeURIComponent(f.get('message')||'—')}`;window.open('https://ble.ir/bia2bime?text='+msg,'_blank','noopener')});
-</script>
+document.getElementById('requestForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const text=`سلام، برای دریافت مشاوره بیمه درخواست دارم.
+نام: ${f.get('name')}
+شماره تماس: ${f.get('phone')}
+نوع بیمه: ${f.get('insurance')}
+توضیحات: ${f.get('message')||'—'}`;
+  const baleUrl='https://ble.ir/share?'+new URLSearchParams({text});
+  window.open(baleUrl,'_blank','noopener,noreferrer');
+});</script>
 </body></html>

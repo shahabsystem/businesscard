@@ -64,6 +64,18 @@ body.theme-two{background:#f4f7ff}.theme-two .topline{background:#171b43}.theme-
 <script>
 const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
 const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.service');filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;cards.forEach(c=>{c.style.display=f==='all'||c.dataset.cat===f?'flex':'none'})}));
-document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim(),i=document.getElementById('insurance').value,m=document.getElementById('message').value.trim();const text=`سلام، برای دریافت مشاوره بیمه پیام می‌دهم.\nنام: ${n}\nشماره تماس: ${p}\nنوع بیمه: ${i}\nتوضیحات: ${m||'ندارم'}`;if(navigator.clipboard)navigator.clipboard.writeText(text).catch(()=>{});window.open('https://ble.ir/bia2bime','_blank')});
-</script>
+document.getElementById('requestForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('name').value.trim();
+  const p=document.getElementById('phone').value.trim();
+  const i=document.getElementById('insurance').value;
+  const m=document.getElementById('message').value.trim();
+  const text=`سلام، برای دریافت مشاوره بیمه پیام می‌دهم.
+نام: ${n}
+شماره تماس: ${p}
+نوع بیمه: ${i}
+توضیحات: ${m||'ندارم'}`;
+  const baleUrl='https://ble.ir/share?'+new URLSearchParams({text});
+  window.open(baleUrl,'_blank','noopener,noreferrer');
+});</script>
 </body></html>
